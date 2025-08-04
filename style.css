@@ -1,0 +1,127 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(45deg, #1a1a1a, #2c003e, #ff4d4d);
+    background-size: 400%;
+    animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+.particle {
+    position: absolute;
+    width: 100px; /* Aumentado a 100px */
+    height: 100px; /* Aumentado a 100px */
+    background-size: cover;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.5s ease-in-out, box-shadow 0.5s ease-in-out, opacity 1s ease-in-out;
+    transform-style: preserve-3d;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.6); /* Ajustado para mayor tamaño */
+    opacity: 0;
+}
+
+.particle.visible {
+    opacity: 1;
+}
+
+.particle:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.7);
+}
+
+.particle.zoomed {
+    transform: translateZ(500px) scale(2.5);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.9);
+    z-index: 100;
+}
+
+.heart-particle {
+    position: absolute;
+    width: 35px; /* Aumentado de 30px para proporción */
+    height: 35px;
+    background: url('https://img.icons8.com/emoji/35/heart-suit.png') no-repeat center;
+    background-size: contain;
+    animation: floatHeart 2s ease-in-out forwards;
+    pointer-events: none;
+}
+
+@keyframes floatHeart {
+    0% { opacity: 1; transform: translate(0, 0) scale(1); }
+    100% { opacity: 0; transform: translate(0, -100px) scale(0.5); }
+}
+
+.love-message {
+    position: absolute;
+    color: #ff4d4d;
+    font-size: 24px; /* Aumentado para proporción */
+    font-family: Arial, sans-serif;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    animation: fadeOut 2s ease-in-out forwards;
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-50px); }
+}
+
+.controls {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.controls input,
+.controls button {
+    padding: 10px 15px;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.controls input {
+    background: #e63946;
+}
+
+.controls button:hover,
+.controls input:hover {
+    background: #d32f2f;
+}
+
+@media (max-width: 600px) {
+    .particle {
+        width: 60px; /* Ajustado para móviles */
+        height: 60px;
+    }
+    .heart-particle {
+        width: 20px; /* Ajustado para proporción */
+        height: 20px;
+    }
+    .love-message {
+        font-size: 18px; /* Ajustado para proporción */
+    }
+    .controls input,
+    .controls button {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+}
